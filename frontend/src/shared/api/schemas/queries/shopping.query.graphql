@@ -1,0 +1,23 @@
+query listByChat($chatId: String!) {
+    listByChat(chatId: $chatId) {
+        ...ShoppingList
+    }
+}
+
+query nearestStoresByChat($chatId: String!, $radiusM: Int! = 5000) {
+    nearestStoresByChat(chatId: $chatId, radiusM: $radiusM) {
+        chain {
+            id
+            name
+        }
+        distanceM
+        store {
+            id
+            name
+            address
+            city
+            latitude
+            longitude
+        }
+    }
+}

@@ -1,0 +1,33 @@
+mutation changeProductCountInList($listProductId: String!, $delta: Int!) {
+    changeProductCountInList(listProductId: $listProductId, delta: $delta) {
+        ...ShoppingList
+    }
+}
+
+mutation changeProductIsTaken($listProductId: String!, $isTaken: Boolean!) {
+    changeProductIsTaken(listProductId: $listProductId, isTaken: $isTaken) {
+        ...ShoppingList
+    }
+}
+
+mutation removeProductFromList($listProductId: String!) {
+    removeProductFromList(listProductId: $listProductId) {
+        ...ShoppingList
+    }
+}
+
+mutation addProductInList($chatId: String!, $productId: String!) {
+    addProductInList(data: { chatId: $chatId, productId: $productId }) {
+        ...ShoppingList
+    }
+}
+
+mutation changeProductIsLiked($productId: String!, $isLiked: Boolean!) {
+    changeProductIsLiked(productId: $productId, isLiked: $isLiked)
+}
+
+mutation changeProductInList($listProductId: String!, $newProductId: String, $newShopId: String) {
+    changeProductInList(data: { listProductId: $listProductId, newProductId: $newProductId, newShopId: $newShopId }) {
+        ...ShoppingList
+    }
+}

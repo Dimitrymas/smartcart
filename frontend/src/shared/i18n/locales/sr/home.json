@@ -1,0 +1,5 @@
+{
+    "welcome": "Dobrodošli u HZS8 Template",
+    "loggedInAs": "Prijavljeni ste kao {{email}}",
+    "description": "Ovo je početni šablon za hakaton, izgrađen na Next.js 15+, Apollo Client i shadcn/ui. Koristite ga kao osnovu za kreiranje neverovatnih projekata."
+}

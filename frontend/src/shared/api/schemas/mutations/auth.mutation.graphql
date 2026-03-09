@@ -1,0 +1,24 @@
+mutation register($data: RegisterInput!) {
+    register(data: $data) {
+        ...AuthResult
+    }
+}
+
+mutation googleAuthUrl {
+    googleAuthUrl {
+        url
+        state
+    }
+}
+
+mutation authGoogle($data: GoogleAuthInput!) {
+    authGoogle(data: $data) {
+        ...AuthResult
+    }
+}
+
+mutation updateMyLocation($lat: Float!, $lon: Float!, $address: String) {
+    updateMyLocation(lat: $lat, lon: $lon, address: $address) {
+        ...User
+    }
+}

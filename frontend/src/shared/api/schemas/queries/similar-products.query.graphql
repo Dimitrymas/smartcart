@@ -1,0 +1,5 @@
+query similarProducts($productId: String!) {
+    similarProducts(productId: $productId) {
+        ...Product
+    }
+}

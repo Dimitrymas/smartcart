@@ -1,0 +1,5 @@
+{
+    "welcome": "Welcome to HZS8 Template",
+    "loggedInAs": "You are logged in as {{email}}",
+    "description": "This is a hackathon starter template built with Next.js 15+, Apollo Client, and shadcn/ui. Use this as your foundation for building amazing hackathon projects."
+}

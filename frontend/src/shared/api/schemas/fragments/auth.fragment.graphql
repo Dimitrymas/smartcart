@@ -1,0 +1,24 @@
+fragment User on UserType {
+    id
+    email
+    createdAt
+    locationAddress
+    locationLat
+    locationLon
+}
+
+fragment AuthTokens on TokensType {
+    accessToken
+    refreshToken
+    accessTokenExpire
+    refreshTokenExpire
+}
+
+fragment AuthResult on AuthResult {
+    user {
+        ...User
+    }
+    tokens {
+        ...AuthTokens
+    }
+}

@@ -1,0 +1,54 @@
+fragment ProductShopItem on ProductShopItemType {
+    id
+    shopId
+    shopName
+    productId
+    price
+}
+
+fragment Product on ProductType {
+    id
+    title
+    image
+    isLiked
+    isCheapest
+    count
+    unit
+    price
+    prices {
+        ...ProductShopItem
+    }
+}
+
+fragment ListProduct on ListProductType {
+    id
+    count
+    isTaken
+    listId
+    shopId
+    productId
+    product {
+        ...Product
+    }
+}
+
+fragment ShopList on ShopListType {
+    shopId
+    name
+    selectedCount
+    totalCount
+    availableCount
+    items {
+        ...ListProduct
+    }
+}
+
+fragment ShoppingList on ListType {
+    chatId
+    total {
+        ...ListProduct
+    }
+    byShop {
+        ...ShopList
+    }
+}

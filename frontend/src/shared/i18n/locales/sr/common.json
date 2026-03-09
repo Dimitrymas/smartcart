@@ -1,0 +1,28 @@
+{
+    "loading": "Učitavanje...",
+    "retry": "Pokušaj ponovo",
+    "cancel": "Otkaži",
+    "save": "Sačuvaj",
+    "delete": "Obriši",
+    "edit": "Izmeni",
+    "close": "Zatvori",
+    "or": "ili",
+    "back": "Nazad",
+    "next": "Dalje",
+    "submit": "Pošalji",
+    "networkError": "Greška mreže. Proverite konekciju.",
+    "unknownError": "Došlo je do neočekivane greške.",
+    "nav": {
+        "home": "Početna",
+        "chat": "Čet",
+        "shopping": "Kupovina",
+        "cart": "Korpa",
+        "profile": "Profil",
+        "logout": "Odjavi se"
+    },
+    "settings": {
+        "title": "Podešavanja",
+        "language": "Jezik",
+        "logout": "Odjavi se"
+    }
+}

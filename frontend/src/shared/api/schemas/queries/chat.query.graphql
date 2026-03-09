@@ -1,0 +1,17 @@
+query chats {
+    chats {
+        ...Chat
+    }
+}
+
+query chat($chatId: String!) {
+    chat(chatId: $chatId) {
+        ...Chat
+    }
+}
+
+query getChatMessages($chatId: String!, $limit: Int! = 50, $skip: Int! = 0) {
+    getChatMessages(chatId: $chatId, limit: $limit, skip: $skip) {
+        ...ChatMessage
+    }
+}

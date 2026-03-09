@@ -1,0 +1,20 @@
+fragment Chat on ChatType {
+    id
+    name
+}
+
+fragment ChatMessage on ChatMessageType {
+    id
+    role
+    text
+    suggestions {
+        ...ChatResponseSuggestion
+    }
+}
+
+fragment ChatResponseSuggestion on ChatResponseSuggestionType {
+    name
+    products {
+        ...Product
+    }
+}

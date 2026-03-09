@@ -1,0 +1,631 @@
+"""Input for adding product to list"""
+input AddProductInListInput {
+  """Chat/List ID"""
+  chatId: String!
+
+  """Product ID to add"""
+  productId: String!
+}
+
+"""Add item to shopping list input"""
+input AddShoppingListItemInput {
+  """Shopping list UUID"""
+  listId: String!
+
+  """Price offer UUID (specific SKU + price)"""
+  priceOfferId: String!
+}
+
+input AiChatInput {
+  lat: Float = null
+  lon: Float = null
+  message: String!
+  threadId: String = null
+}
+
+type AiChatResult {
+  message: String!
+  threadId: String!
+}
+
+"""AI chat response (legacy)"""
+type AiChatResultType {
+  """AI assistant response text"""
+  response: String!
+
+  """Chat thread ID"""
+  threadId: String!
+}
+
+"""Authentication result"""
+type AuthResult {
+  """Tokens"""
+  tokens: TokensType!
+
+  """User data"""
+  user: UserType!
+}
+
+"""Shopping cart summary"""
+type CartSummaryType {
+  """Number of items in cart"""
+  itemsCount: Int!
+
+  """Total estimated cost"""
+  totalAmount: Float!
+}
+
+"""Category tree node with children"""
+type CategoryTreeNode {
+  """Subcategories"""
+  children: [CategoryTreeNode!]!
+
+  """Category code"""
+  code: Int!
+
+  """Nesting level"""
+  depth: Int!
+
+  """Category UUID"""
+  id: String!
+
+  """Category name"""
+  name: String!
+}
+
+"""Product category"""
+type CategoryType {
+  """Category code (from CSV import)"""
+  code: Int!
+
+  """Creation date"""
+  createdAt: DateTime!
+
+  """Nesting level (0=root, 1=subcategory)"""
+  depth: Int!
+
+  """Category UUID"""
+  id: String!
+
+  """Category name"""
+  name: String!
+
+  """Parent category ID"""
+  parentId: String
+}
+
+"""Category with breadcrumb navigation"""
+type CategoryWithBreadcrumbs {
+  """Ancestors from root to parent"""
+  breadcrumbs: [CategoryType!]!
+
+  """Current category"""
+  category: CategoryType!
+}
+
+"""Input for changing product in list"""
+input ChangeProductInput {
+  """Shopping list item ID"""
+  listProductId: String!
+
+  """New product ID (if replacing product)"""
+  newProductId: String = null
+
+  """New store chain ID (if changing shop)"""
+  newShopId: String = null
+}
+
+"""Chat message with optional suggestions"""
+type ChatMessageType {
+  """Message UUID"""
+  id: String!
+
+  """Message role (user/assistant/system)"""
+  role: String!
+
+  """Product suggestions (only for AI messages)"""
+  suggestions: [ChatResponseSuggestionType!]
+
+  """Message text"""
+  text: String!
+}
+
+"""Product suggestion group from AI"""
+type ChatResponseSuggestionType {
+  """Suggestion group name (e.g., 'Vegetables', 'Cheese')"""
+  name: String!
+
+  """Products in this suggestion"""
+  products: [ProductType!]!
+}
+
+"""AI chat response with suggestions"""
+type ChatResponseType {
+  """Product suggestions grouped by category"""
+  suggestions: [ChatResponseSuggestionType!]!
+
+  """AI response text"""
+  text: String!
+}
+
+"""Chat thread (legacy)"""
+type ChatThreadType {
+  """Creation timestamp"""
+  createdAt: DateTime!
+
+  """Thread UUID"""
+  id: String!
+
+  """Last message timestamp"""
+  lastMessageAt: DateTime
+
+  """Thread title"""
+  title: String
+}
+
+"""Chat (simplified)"""
+type ChatType {
+  """Chat UUID"""
+  id: String!
+
+  """Chat name (AI-generated)"""
+  name: String
+}
+
+"""Clear shopping list (remove all items) input"""
+input ClearShoppingListInput {
+  """Shopping list UUID"""
+  listId: String!
+}
+
+"""Create chat thread input"""
+input CreateThreadInput {
+  """Optional thread title"""
+  title: String = null
+}
+
+"""Date with time (isoformat)"""
+scalar DateTime
+
+"""Echo request parameters"""
+input EchoInput {
+  """Message to echo"""
+  message: String!
+}
+
+"""Google OAuth data"""
+input GoogleAuthInput {
+  """Authorization code from Google"""
+  code: String!
+
+  """State for verification"""
+  state: String!
+}
+
+"""Google OAuth URL"""
+type GoogleAuthUrlResult {
+  """State for verification (save for callback)"""
+  state: String!
+
+  """URL to redirect to Google OAuth"""
+  url: String!
+}
+
+"""Health check result"""
+type HealthResult {
+  """Additional message"""
+  message: String
+
+  """Service status"""
+  status: String!
+
+  """Response timestamp"""
+  timestamp: DateTime!
+}
+
+"""Product item in a shopping list"""
+type ListProductType {
+  """Quantity added"""
+  count: Int!
+
+  """Shopping list item ID"""
+  id: String!
+
+  """Whether item is already taken/checked"""
+  isTaken: Boolean!
+
+  """Shopping list ID"""
+  listId: String!
+
+  """Full product data"""
+  product: ProductType!
+
+  """Product ID"""
+  productId: String!
+
+  """Selected store chain ID"""
+  shopId: String!
+}
+
+"""Complete shopping list with grouping"""
+type ListType {
+  """Items grouped by store chain"""
+  byShop: [ShopListType!]!
+
+  """Chat ID (same as list ID)"""
+  chatId: String!
+
+  """All items in list"""
+  total: [ListProductType!]!
+}
+
+"""Login data"""
+input LoginInput {
+  """User email"""
+  email: String!
+
+  """Password"""
+  password: String!
+}
+
+type Mutation {
+  """Add product to list (auto-selects cheapest shop)"""
+  addProductInList(data: AddProductInListInput!): ListType!
+
+  """Add item to shopping list (quantity is always 1)"""
+  addShoppingListItem(data: AddShoppingListItemInput!): CartSummaryType!
+
+  """Send a message to AI assistant and get a response"""
+  aiChat(data: AiChatInput!): AiChatResult!
+
+  """Authenticate with Google"""
+  authGoogle(data: GoogleAuthInput!): AuthResult!
+
+  """Change product count by delta"""
+  changeProductCountInList(delta: Int!, listProductId: String!): ListType!
+
+  """Change product shop or replace with another product"""
+  changeProductInList(data: ChangeProductInput!): ListType!
+
+  """Like or unlike a product"""
+  changeProductIsLiked(isLiked: Boolean!, productId: String!): Boolean!
+
+  """Mark product as taken/not taken"""
+  changeProductIsTaken(isTaken: Boolean!, listProductId: String!): ListType!
+
+  """Clear shopping list by removing all items"""
+  clearShoppingList(data: ClearShoppingListInput!): CartSummaryType!
+
+  """Create a new chat with first message (AI generates chat name)"""
+  createChat(text: String!): ChatType!
+
+  """Create a new chat thread (legacy)"""
+  createThread(data: CreateThreadInput!): ChatThreadType!
+
+  """Delete a chat thread"""
+  deleteThread(threadId: String!): Boolean!
+
+  """Echo request with message"""
+  echo(data: EchoInput!): HealthResult!
+
+  """Get Google OAuth URL"""
+  googleAuthUrl: GoogleAuthUrlResult!
+
+  """Login"""
+  login(data: LoginInput!): AuthResult!
+
+  """Refresh tokens"""
+  refreshTokens(data: RefreshInput!): TokensType!
+
+  """Register new user"""
+  register(data: RegisterInput!): AuthResult!
+
+  """Remove product from list"""
+  removeProductFromList(listProductId: String!): ListType!
+
+  """Remove item from shopping list completely"""
+  removeShoppingListItem(data: RemoveShoppingListItemInput!): CartSummaryType!
+
+  """Send message to AI assistant and get response"""
+  sendAiMessage(data: SendAiMessageInput!): AiChatResultType!
+
+  """Send message to chat and get AI response with suggestions"""
+  sendChatMessage(chatId: String!, text: String!): ChatResponseType!
+
+  """Send a message to a chat thread (legacy)"""
+  sendMessage(data: SendMessageInput!): ChatMessageType!
+
+  """Update user's location"""
+  updateMyLocation(address: String = null, lat: Float!, lon: Float!): UserType!
+
+  """
+  Update item quantity by delta. Item is removed if quantity becomes <= 0
+  """
+  updateShoppingListItemQuantity(data: UpdateShoppingListItemQuantityInput!): CartSummaryType!
+}
+
+"""Nearest store from a chain with distance"""
+type NearestStoreType {
+  """Store chain"""
+  chain: StoreChainType!
+
+  """Distance in meters"""
+  distanceM: Float!
+
+  """Store location"""
+  store: StoreLocationType!
+}
+
+"""Product price in a specific store chain"""
+type ProductShopItemType {
+  """Store SKU ID"""
+  id: String!
+
+  """Effective price (discount or regular)"""
+  price: Float!
+
+  """Product ID"""
+  productId: String!
+
+  """Store chain ID"""
+  shopId: String!
+
+  """Store chain name (Lidl, Maxi, etc.)"""
+  shopName: String!
+}
+
+"""Product with prices and user data"""
+type ProductType {
+  """Quantity added to cart"""
+  count: Int!
+
+  """Product UUID"""
+  id: String!
+
+  """Image URL"""
+  image: String
+
+  """Flag indicating this is the cheapest option in context"""
+  isCheapest: Boolean!
+
+  """Whether user liked this product"""
+  isLiked: Boolean!
+
+  """Minimum price across all chains"""
+  price: Float!
+
+  """Prices across all store chains"""
+  prices: [ProductShopItemType!]!
+
+  """Product name"""
+  title: String!
+
+  """Unit of measurement (kg, g, l)"""
+  unit: String
+}
+
+type Query {
+  """Get all root categories"""
+  categories: [CategoryType!]!
+
+  """Get category by ID"""
+  category(id: String!): CategoryType
+
+  """Get subcategories of a category"""
+  categoryChildren(parentId: String!): [CategoryType!]!
+
+  """Get full category tree"""
+  categoryTree: [CategoryTreeNode!]!
+
+  """Get category with breadcrumbs"""
+  categoryWithBreadcrumbs(id: String!): CategoryWithBreadcrumbs
+
+  """Get a single chat by ID"""
+  chat(chatId: String!): ChatType
+
+  """Get messages from a chat thread (legacy)"""
+  chatMessages(limit: Int! = 50, offset: Int! = 0, threadId: String!): [ChatMessageType!]!
+
+  """Get a chat thread by ID (legacy)"""
+  chatThread(threadId: String!): ChatThreadType
+
+  """List user's chat threads (legacy)"""
+  chatThreads(limit: Int! = 20, offset: Int! = 0): [ChatThreadType!]!
+
+  """Get all user's chats"""
+  chats: [ChatType!]!
+
+  """Get messages from a chat with pagination"""
+  getChatMessages(chatId: String!, limit: Int! = 50, skip: Int! = 0): [ChatMessageType!]!
+
+  """Get shopping list for a chat"""
+  listByChat(chatId: String!): ListType!
+
+  """Get nearest stores for a chat's shopping list"""
+  nearestStoresByChat(chatId: String!, lat: Float = null, lon: Float = null, radiusM: Int! = 5000): [NearestStoreType!]!
+
+  """
+  Get nearest store from each chain where plan's shopping list products are sold
+  """
+  nearestStoresFromPlan(planId: String!, radiusM: Int! = 5000): [NearestStoreType!]!
+
+  """Check service availability"""
+  ping: HealthResult!
+
+  """Generate Google Maps route link"""
+  routeLink(mode: String! = "walking", originLat: Float!, originLon: Float!, shoppingListId: String = null, storeLocationIds: [String!] = null): RouteLinkResult!
+
+  """Get similar products from same subcategory with matching words"""
+  similarProducts(productId: String!): [ProductType!]!
+}
+
+"""Token refresh data"""
+input RefreshInput {
+  """Refresh token"""
+  refreshToken: String!
+}
+
+"""Registration data"""
+input RegisterInput {
+  """User email"""
+  email: String!
+
+  """Password (minimum 8 characters)"""
+  password: String!
+}
+
+"""Remove item from shopping list input"""
+input RemoveShoppingListItemInput {
+  """Shopping list UUID"""
+  listId: String!
+
+  """Price offer UUID"""
+  priceOfferId: String!
+}
+
+"""Route link result with ordered stores"""
+type RouteLinkResult {
+  """Ordered list of stores in the route"""
+  orderedStores: [StoreLocationType!]!
+
+  """Google Maps URL"""
+  url: String!
+}
+
+"""Send AI chat message input"""
+input SendAiMessageInput {
+  """User message content"""
+  content: String!
+
+  """User latitude for location-based features"""
+  lat: Float = null
+
+  """User longitude for location-based features"""
+  lon: Float = null
+
+  """Thread ID (creates new if not provided)"""
+  threadId: String = null
+}
+
+"""Send message input"""
+input SendMessageInput {
+  """Message content"""
+  content: String!
+
+  """Target thread ID"""
+  threadId: String!
+}
+
+"""Products grouped by store chain"""
+type ShopListType {
+  """
+  How many products from total list are available in this shop (for shop mode: 'X of Y')
+  """
+  availableCount: Int!
+
+  """Products in this store"""
+  items: [ListProductType!]!
+
+  """Store chain name"""
+  name: String!
+
+  """
+  Number of products selected from this shop (for All Shop mode: 'X of Y')
+  """
+  selectedCount: Int!
+
+  """Store chain ID"""
+  shopId: String!
+
+  """Total products in the shopping list"""
+  totalCount: Int!
+}
+
+"""Store chain (Lidl, Maxi, Idea)"""
+type StoreChainType {
+  """Chain UUID"""
+  id: String!
+
+  """Chain name"""
+  name: String!
+}
+
+"""Physical store location"""
+type StoreLocationType {
+  """Street address"""
+  address: String
+
+  """Chain UUID"""
+  chainId: String!
+
+  """City name"""
+  city: String
+
+  """Location UUID"""
+  id: String!
+
+  """Whether store is active"""
+  isActive: Boolean!
+
+  """Latitude coordinate"""
+  latitude: Float
+
+  """Longitude coordinate"""
+  longitude: Float
+
+  """Store name"""
+  name: String
+}
+
+type Subscription {
+  """Subscribe to new messages in a chat thread"""
+  messageReceived(threadId: String!): ChatMessageType!
+}
+
+"""Tokens result"""
+type TokensType {
+  """JWT access token"""
+  accessToken: String!
+
+  """Access token expiration (unix timestamp)"""
+  accessTokenExpire: Int!
+
+  """Refresh token"""
+  refreshToken: String!
+
+  """Refresh token expiration (unix timestamp)"""
+  refreshTokenExpire: Int!
+}
+
+"""Update item quantity input"""
+input UpdateShoppingListItemQuantityInput {
+  """Change amount: 1 to increment, -1 to decrement"""
+  delta: Int!
+
+  """Shopping list UUID"""
+  listId: String!
+
+  """Price offer UUID"""
+  priceOfferId: String!
+}
+
+"""User"""
+type UserType {
+  """Registration date"""
+  createdAt: DateTime!
+
+  """User email"""
+  email: String!
+
+  """User UUID"""
+  id: String!
+
+  """User street address"""
+  locationAddress: String
+
+  """User latitude"""
+  locationLat: Float
+
+  """User longitude"""
+  locationLon: Float
+}

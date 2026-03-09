@@ -1,0 +1,28 @@
+{
+    "loading": "Loading...",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "or": "or",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit",
+    "networkError": "Network error. Please check your connection.",
+    "unknownError": "An unexpected error occurred.",
+    "nav": {
+        "home": "Home",
+        "chat": "Chat",
+        "shopping": "Shopping",
+        "cart": "Cart",
+        "profile": "Profile",
+        "logout": "Log out"
+    },
+    "settings": {
+        "title": "Settings",
+        "language": "Language",
+        "logout": "Log out"
+    }
+}

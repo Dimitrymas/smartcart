@@ -1,0 +1,18 @@
+mutation createChat($text: String!) {
+    createChat(text: $text) {
+        ...Chat
+    }
+}
+
+mutation sendChatMessage($chatId: String!, $text: String!) {
+    sendChatMessage(chatId: $chatId, text: $text) {
+        ...ChatResponse
+    }
+}
+
+fragment ChatResponse on ChatResponseType {
+    text
+    suggestions {
+        ...ChatResponseSuggestion
+    }
+}
